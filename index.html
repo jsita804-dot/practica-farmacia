@@ -1,307 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FarmaControl - Sistema de Gestión Farmacéutica</title>
-    <!-- FontAwesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Inter -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="styles.css">
-    <style>
-        :root {
-            --primary: #059669; /* Verde Farmacia */
-            --primary-dark: #047857;
-            --primary-light: #ecfdf5;
-            --secondary: #0284c7; /* Azul Médico */
-            --secondary-light: #f0f9ff;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --background: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --radius: 12px;
-            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
-            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background-color: var(--background);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .hidden { display: none !important; }
-
-        /* Login Module */
-        .login-container {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
-        }
-
-        .login-card {
-            background: var(--card-bg);
-            width: 100%;
-            max-width: 420px;
-            padding: 2.5rem;
-            border-radius: 16px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
-            text-align: center;
-        }
-
-        .login-icon {
-            width: 65px;
-            height: 65px;
-            background: var(--primary-light);
-            color: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            margin: 0 auto 1rem;
-            border: 2px solid var(--primary);
-        }
-
-        .login-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 0.25rem;
-        }
-
-        .login-subtitle {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.25rem;
-            text-align: left;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-            color: var(--text-main);
-        }
-
-        .input-wrapper {
-            position: relative;
-        }
-
-        .input-wrapper i {
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 0.75rem 1rem 0.75rem 2.75rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            transition: var(--transition);
-            outline: none;
-            background-color: #fff;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.25rem;
-            font-weight: 600;
-            font-size: 0.95rem;
-            border-radius: 8px;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            text-decoration: none;
-        }
-
-        .btn-primary { background-color: var(--primary); color: white; width: 100%; }
-        .btn-primary:hover { background-color: var(--primary-dark); }
-        .btn-secondary { background-color: var(--secondary); color: white; }
-        .btn-secondary:hover { background-color: #0369a1; }
-        .btn-success { background-color: var(--success); color: white; }
-        .btn-success:hover { background-color: #059669; }
-        .btn-danger { background-color: var(--danger); color: white; }
-        .btn-danger:hover { background-color: #dc2626; }
-        .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
-        .btn-outline:hover { background-color: #f1f5f9; }
-
-        .alert {
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            margin-bottom: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .alert-danger { background-color: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
-
-        .demo-credentials {
-            margin-top: 1.5rem;
-            padding: 0.75rem;
-            background-color: var(--primary-light);
-            border-radius: 8px;
-            font-size: 0.8rem;
-            color: var(--primary-dark);
-            text-align: center;
-            border: 1px dashed var(--primary);
-        }
-
-        /* Navbar */
-        .navbar {
-            background-color: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            padding: 0.8rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-        }
-
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-weight: 800;
-            font-size: 1.3rem;
-            color: var(--primary-dark);
-        }
-
-        .navbar-brand i { color: var(--primary); font-size: 1.5rem; }
-
-        .nav-links {
-            display: flex;
-            gap: 0.5rem;
-            background-color: #f1f5f9;
-            padding: 0.25rem;
-            border-radius: 10px;
-        }
-
-        .nav-item {
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nav-item:hover { color: var(--text-main); }
-        .nav-item.active { background-color: var(--card-bg); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-
-        .user-menu { display: flex; align-items: center; gap: 1rem; }
-        .user-info { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.9rem; }
-        .user-avatar {
-            width: 36px; height: 36px;
-            background-color: var(--primary-light);
-            color: var(--primary-dark);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 700; border: 1px solid var(--primary);
-        }
-
-        /* Layout & Cards */
-        .main-content { flex: 1; padding: 2rem; max-width: 1350px; margin: 0 auto; width: 100%; }
-        .module-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
-        .module-title { font-size: 1.5rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; }
-        .card { background-color: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border-color); padding: 1.5rem; margin-bottom: 1.5rem; }
-
-        .toolbar { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-        .search-box { position: relative; flex: 1; min-width: 250px; }
-        .search-box i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
-        .search-box input { padding-left: 2.75rem; }
-
-        /* Table */
-        .table-responsive { overflow-x: auto; }
-        .table { width: 100%; border-collapse: collapse; text-align: left; }
-        .table th, .table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
-        .table th { background-color: #f8fafc; font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
-        .table tbody tr:hover { background-color: #f8fafc; }
-
-        .badge { padding: 0.25rem 0.6rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.25rem; }
-        .badge-success { background: #d1fae5; color: #065f46; }
-        .badge-warning { background: #fef3c7; color: #92400e; }
-        .badge-danger { background: #fee2e2; color: #991b1b; }
-        .badge-info { background: #e0f2fe; color: #0369a1; }
-
-        .action-btns { display: flex; gap: 0.4rem; }
-        .btn-sm { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
-
-        /* Sales Grid */
-        .sales-grid { display: grid; grid-template-columns: 1fr 360px; gap: 1.5rem; }
-        @media (max-width: 992px) { .sales-grid { grid-template-columns: 1fr; } }
-
-        .cart-summary { background-color: #f8fafc; border-radius: 8px; padding: 1rem; margin-top: 1rem; border: 1px dashed var(--border-color); }
-        .cart-summary-row { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--text-muted); }
-        .cart-summary-row.total { font-size: 1.25rem; font-weight: 700; border-top: 2px solid var(--border-color); padding-top: 0.75rem; margin-top: 0.75rem; color: var(--text-main); }
-
-        /* Modal */
-        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 1rem; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
-        .modal-overlay.open { opacity: 1; pointer-events: auto; }
-        .modal { background: var(--card-bg); border-radius: var(--radius); width: 100%; max-width: 600px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); overflow: hidden; transform: translateY(-20px); transition: transform 0.2s ease; max-height: 90vh; overflow-y: auto; }
-        .modal-overlay.open .modal { transform: translateY(0); }
-        .modal-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: #f8fafc; }
-        .modal-title { font-weight: 700; font-size: 1.1rem; color: var(--primary-dark); display: flex; align-items: center; gap: 0.5rem; }
-        .modal-body { padding: 1.5rem; }
-        .modal-footer { padding: 1rem 1.5rem; background-color: #f8fafc; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 0.75rem; }
-        .close-btn { background: none; border: none; font-size: 1.25rem; color: var(--text-muted); cursor: pointer; }
-
-        /* Ticket Printable Receipt Modal */
-        .ticket { font-family: 'Courier New', Courier, monospace; font-size: 0.85rem; padding: 1rem; border: 1px solid #ccc; background: #fff; color: #000; }
-        .ticket-header { text-align: center; margin-bottom: 1rem; border-bottom: 1px dashed #000; padding-bottom: 0.5rem; }
-        .ticket-title { font-weight: bold; font-size: 1.1rem; }
-        .ticket-table { width: 100%; text-align: left; margin: 0.5rem 0; border-collapse: collapse; }
-        .ticket-table th, .ticket-table td { font-size: 0.8rem; padding: 2px 0; }
-        .ticket-total { border-top: 1px dashed #000; margin-top: 0.5rem; padding-top: 0.5rem; text-align: right; font-weight: bold; }
-    </style>
 </head>
 <body>
 
-    <!-- MÓDULO 1: LOGIN FARMACÉUTICO -->
     <div id="loginModule" class="login-container">
         <div class="login-card">
             <div class="login-header">
@@ -346,9 +54,7 @@
         </div>
     </div>
 
-    <!-- MAIN DASHBOARD -->
     <div id="appDashboard" class="hidden">
-        <!-- Navigation Header -->
         <nav class="navbar">
             <div class="navbar-brand">
                 <i class="fa-solid fa-clinic-medical"></i>
@@ -376,7 +82,6 @@
         </nav>
 
         <div class="main-content">
-            <!-- MÓDULO 2: INVENTARIO DE MEDICAMENTOS -->
             <section id="moduleProductos">
                 <div class="module-header">
                     <h2 class="module-title"><i class="fa-solid fa-boxes-stacked" style="color: var(--primary);"></i> Inventario de Medicamentos</h2>
@@ -397,38 +102,32 @@
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th>Código / Lote</th>
+                                    <th>ID</th>
                                     <th>Medicamento</th>
                                     <th>Principio Activo</th>
-                                    <th>Presentación</th>
                                     <th>Categoría</th>
-                                    <th>Vencimiento</th>
                                     <th>Precio</th>
                                     <th>Stock</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
-                            <tbody id="productsTableBody">
-                                <!-- Dynamic Medicines Injection -->
-                            </tbody>
+                            <tbody id="productsTableBody"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- MÓDULO 3: PUNTO DE VENTA / DESPACHO -->
             <section id="moduleVentas" class="hidden">
                 <div class="module-header">
                     <h2 class="module-title"><i class="fa-solid fa-cash-register" style="color: var(--secondary);"></i> Recetario & Venta Farmacéutica</h2>
                 </div>
 
                 <div class="sales-grid">
-                    <!-- Main Register Form -->
                     <div class="card">
                         <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--primary-dark);">
                             <i class="fa-solid fa-file-invoice"></i> Datos del Paciente / Cliente
                         </h3>
-                        
+
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
                             <div class="form-group" style="margin-bottom:0;">
                                 <label class="form-label">Nombre del Paciente/Cliente</label>
@@ -465,7 +164,6 @@
                             </div>
                         </div>
 
-                        <!-- Current Cart Items -->
                         <h4 style="font-size: 0.95rem; margin: 1.5rem 0 0.5rem; color: var(--text-muted);">Medicamentos en la orden</h4>
                         <div class="table-responsive">
                             <table class="table" style="font-size: 0.85rem;">
@@ -478,9 +176,7 @@
                                         <th></th>
                                     </tr>
                                 </thead>
-                                <tbody id="cartTableBody">
-                                    <!-- Dynamic Cart Items -->
-                                </tbody>
+                                <tbody id="cartTableBody"></tbody>
                             </table>
                         </div>
 
@@ -504,21 +200,17 @@
                         </button>
                     </div>
 
-                    <!-- Side: Sales History -->
                     <div class="card">
                         <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--primary-dark);">
                             <i class="fa-solid fa-clock-rotate-left"></i> Historial de Ventas
                         </h3>
-                        <div id="salesHistoryList" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 520px; overflow-y: auto;">
-                            <!-- Sales logs -->
-                        </div>
+                        <div id="salesHistoryList" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 520px; overflow-y: auto;"></div>
                     </div>
                 </div>
             </section>
         </div>
     </div>
 
-    <!-- MODAL: AGREGAR/EDITAR MEDICAMENTO -->
     <div id="productModal" class="modal-overlay">
         <div class="modal">
             <div class="modal-header">
@@ -530,58 +222,26 @@
                     <input type="hidden" id="prodIndex">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                         <div class="form-group">
-                            <label class="form-label">Código / Lote</label>
-                            <input type="text" id="prodCode" class="form-control" style="padding-left: 1rem;" required placeholder="Ej. FAR-501">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Nombre Comercial</label>
+                            <label class="form-label">Nombre</label>
                             <input type="text" id="prodName" class="form-control" style="padding-left: 1rem;" required placeholder="Ej. Paracetamol 500mg">
                         </div>
-                    </div>
-
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                         <div class="form-group">
                             <label class="form-label">Principio Activo</label>
                             <input type="text" id="prodActive" class="form-control" style="padding-left: 1rem;" required placeholder="Ej. Paracetamol">
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Presentación</label>
-                            <select id="prodPresentation" class="form-control" style="padding-left: 1rem;" required>
-                                <option value="Comprimidos / Pastillas">Comprimidos / Pastillas</option>
-                                <option value="Jarabe / Solución">Jarabe / Solución</option>
-                                <option value="Inyectable">Inyectable</option>
-                                <option value="Crema / Pomada">Crema / Pomada</option>
-                                <option value="Gotas">Gotas</option>
-                                <option value="Cápsulas">Cápsulas</option>
-                            </select>
-                        </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
                         <div class="form-group">
                             <label class="form-label">Categoría</label>
-                            <select id="prodCategory" class="form-control" style="padding-left: 1rem;" required>
-                                <option value="Analgésico / Antipirético">Analgésico / Antipirético</option>
-                                <option value="Antibiótico">Antibiótico</option>
-                                <option value="Antiinflamatorio">Antiinflamatorio</option>
-                                <option value="Antihistamínico">Antihistamínico</option>
-                                <option value="Antiácido / Digestivo">Antiácido / Digestivo</option>
-                                <option value="Vitaminas / Suplementos">Vitaminas / Suplementos</option>
-                            </select>
+                            <input type="text" id="prodCategory" class="form-control" style="padding-left: 1rem;" required placeholder="Ej. Analgesicos">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Fecha Vencimiento</label>
-                            <input type="date" id="prodExpiry" class="form-control" style="padding-left: 1rem;" required>
-                        </div>
-                    </div>
-
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <div class="form-group">
-                            <label class="form-label">Precio ($)</label>
+                            <label class="form-label">Precio</label>
                             <input type="number" step="0.01" id="prodPrice" class="form-control" style="padding-left: 1rem;" required placeholder="0.00">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Stock en Cajas/Unidades</label>
+                            <label class="form-label">Stock</label>
                             <input type="number" id="prodStock" class="form-control" style="padding-left: 1rem;" required placeholder="0">
                         </div>
                     </div>
@@ -594,7 +254,6 @@
         </div>
     </div>
 
-    <!-- MODAL: COMPROBANTE / TICKET FARMACÉUTICO -->
     <div id="ticketModal" class="modal-overlay">
         <div class="modal" style="max-width: 400px;">
             <div class="modal-header">
@@ -602,9 +261,7 @@
                 <button class="close-btn" onclick="closeTicketModal()">&times;</button>
             </div>
             <div class="modal-body">
-                <div id="ticketContent" class="ticket">
-                    <!-- Dynamic Ticket Render -->
-                </div>
+                <div id="ticketContent" class="ticket"></div>
             </div>
             <div class="modal-footer">
                 <button class="btn btn-outline" onclick="closeTicketModal()">Cerrar</button>
@@ -616,24 +273,11 @@
     </div>
 
     <script>
-        // Initial Mock Medicines Data
-        let products = [
-            { code: "L-2026A", name: "Paracetamol 500mg", active: "Paracetamol", presentation: "Comprimidos / Pastillas", category: "Analgésico / Antipirético", expiry: "2027-08-15", price: 3.50, stock: 45 },
-            { code: "L-2026B", name: "Amoxicilina 500mg", active: "Amoxicilina", presentation: "Cápsulas", category: "Antibiótico", expiry: "2026-12-01", price: 8.20, stock: 8 },
-            { code: "L-2025C", name: "Ibuprofeno 400mg", active: "Ibuprofeno", presentation: "Comprimidos / Pastillas", category: "Antiinflamatorio", expiry: "2027-05-20", price: 4.10, stock: 30 },
-            { code: "L-2026D", name: "Loratadina 10mg", active: "Loratadina", presentation: "Comprimidos / Pastillas", category: "Antihistamínico", expiry: "2028-01-10", price: 5.00, stock: 18 },
-            { code: "L-2025E", name: "Omeprazol 20mg", active: "Omeprazol", presentation: "Cápsulas", category: "Antiácido / Digestivo", expiry: "2026-11-30", price: 6.50, stock: 5 },
-            { code: "L-2027F", name: "Complejo B Solución", active: "Vitaminas B1, B6, B12", presentation: "Jarabe / Solución", category: "Vitaminas / Suplementos", expiry: "2027-10-05", price: 12.00, stock: 22 }
-        ];
-
+        let products = [];
         let cart = [];
-        let salesHistory = [
-            { id: "FAR-9001", date: "2026-09-14 10:15", client: "María López", itemsCount: 2, total: 11.70 }
-        ];
+        let salesHistory = [];
+        const TAX_RATE = 0.12;
 
-        const TAX_RATE = 0.12; // 12% Tax
-
-        // --- MODULE 1: AUTHENTICATION ---
         function handleLogin(e) {
             e.preventDefault();
             const user = document.getElementById("username").value.trim();
@@ -656,59 +300,61 @@
             document.getElementById("loginForm").reset();
         }
 
-        // --- NAVIGATION ---
-        function switchModule(moduleName) {
+        async function switchModule(moduleName) {
             document.getElementById("moduleProductos").classList.add("hidden");
             document.getElementById("moduleVentas").classList.add("hidden");
-            
             document.getElementById("nav-productos").classList.remove("active");
             document.getElementById("nav-ventas").classList.remove("active");
 
             if (moduleName === 'productos') {
                 document.getElementById("moduleProductos").classList.remove("hidden");
                 document.getElementById("nav-productos").classList.add("active");
-                renderProducts();
+                await loadProducts();
             } else if (moduleName === 'ventas') {
                 document.getElementById("moduleVentas").classList.remove("hidden");
                 document.getElementById("nav-ventas").classList.add("active");
+                await loadProducts();
+                await loadSalesHistory();
                 populateSalesSelect();
                 renderCart();
-                renderSalesHistory();
             }
         }
 
-        function initDashboard() {
-            renderProducts();
+        async function initDashboard() {
+            await loadProducts();
         }
 
-        // --- MODULE 2: MEDICINES INVENTORY ---
+        async function loadProducts() {
+            const res = await fetch("/api/medicamentos");
+            products = await res.json();
+            renderProducts(products);
+        }
+
         function renderProducts(itemsToRender = products) {
             const tbody = document.getElementById("productsTableBody");
             tbody.innerHTML = "";
 
             if (itemsToRender.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--text-muted); padding: 2rem;">No se encontraron medicamentos.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">No se encontraron medicamentos.</td></tr>`;
                 return;
             }
 
-            itemsToRender.forEach((prod, index) => {
+            itemsToRender.forEach((prod) => {
                 const stockBadge = prod.stock > 10 ? 'badge-success' : (prod.stock > 0 ? 'badge-warning' : 'badge-danger');
                 const stockText = prod.stock > 10 ? 'Suficiente' : (prod.stock > 0 ? 'Stock Bajo' : 'Agotado');
 
                 const tr = document.createElement("tr");
                 tr.innerHTML = `
-                    <td><code>${prod.code}</code></td>
+                    <td><code>${prod.id}</code></td>
                     <td><strong>${prod.name}</strong></td>
                     <td><span style="color: var(--secondary);">${prod.active}</span></td>
-                    <td>${prod.presentation}</td>
                     <td><span class="badge badge-info">${prod.category}</span></td>
-                    <td><small>${prod.expiry}</small></td>
-                    <td><strong>$${prod.price.toFixed(2)}</strong></td>
+                    <td><strong>$${Number(prod.price).toFixed(2)}</strong></td>
                     <td>${prod.stock} u. <span class="badge ${stockBadge}">${stockText}</span></td>
                     <td>
                         <div class="action-btns">
-                            <button class="btn btn-outline btn-sm" onclick="editProduct(${index})" title="Editar"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn btn-danger btn-sm" onclick="deleteProduct(${index})" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                            <button class="btn btn-outline btn-sm" onclick="editProduct(${prod.id})" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteProduct(${prod.id})" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </td>
                 `;
@@ -718,31 +364,29 @@
 
         function filterProducts() {
             const query = document.getElementById("productSearch").value.toLowerCase();
-            const filtered = products.filter(p => 
-                p.name.toLowerCase().includes(query) || 
-                p.code.toLowerCase().includes(query) ||
+            const filtered = products.filter(p =>
+                p.name.toLowerCase().includes(query) ||
                 p.active.toLowerCase().includes(query) ||
                 p.category.toLowerCase().includes(query)
             );
             renderProducts(filtered);
         }
 
-        function openProductModal(index = null) {
+        function openProductModal(medId = null) {
             const modal = document.getElementById("productModal");
             const form = document.getElementById("productForm");
-            
             form.reset();
-            if (index !== null) {
+
+            if (medId !== null) {
+                const prod = products.find(p => p.id === medId);
+                if (!prod) return;
                 document.getElementById("modalTitle").innerHTML = `<i class="fa-solid fa-pen-to-square"></i> Editar Medicamento`;
-                document.getElementById("prodIndex").value = index;
-                document.getElementById("prodCode").value = products[index].code;
-                document.getElementById("prodName").value = products[index].name;
-                document.getElementById("prodActive").value = products[index].active;
-                document.getElementById("prodPresentation").value = products[index].presentation;
-                document.getElementById("prodCategory").value = products[index].category;
-                document.getElementById("prodExpiry").value = products[index].expiry;
-                document.getElementById("prodPrice").value = products[index].price;
-                document.getElementById("prodStock").value = products[index].stock;
+                document.getElementById("prodIndex").value = prod.id;
+                document.getElementById("prodName").value = prod.name;
+                document.getElementById("prodActive").value = prod.active;
+                document.getElementById("prodCategory").value = prod.category;
+                document.getElementById("prodPrice").value = prod.price;
+                document.getElementById("prodStock").value = prod.stock;
             } else {
                 document.getElementById("modalTitle").innerHTML = `<i class="fa-solid fa-capsules"></i> Registrar Medicamento`;
                 document.getElementById("prodIndex").value = "";
@@ -754,50 +398,58 @@
             document.getElementById("productModal").classList.remove("open");
         }
 
-        function saveProduct(e) {
+        async function saveProduct(e) {
             e.preventDefault();
-            const index = document.getElementById("prodIndex").value;
-            const newProd = {
-                code: document.getElementById("prodCode").value.trim(),
+            const medId = document.getElementById("prodIndex").value;
+            const payload = {
                 name: document.getElementById("prodName").value.trim(),
                 active: document.getElementById("prodActive").value.trim(),
-                presentation: document.getElementById("prodPresentation").value,
-                category: document.getElementById("prodCategory").value,
-                expiry: document.getElementById("prodExpiry").value,
+                category: document.getElementById("prodCategory").value.trim(),
                 price: parseFloat(document.getElementById("prodPrice").value),
                 stock: parseInt(document.getElementById("prodStock").value)
             };
 
-            if (index === "") {
-                products.push(newProd);
+            const url = medId ? `/api/medicamentos/${medId}` : "/api/medicamentos";
+            const method = medId ? "PUT" : "POST";
+
+            const res = await fetch(url, {
+                method,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+                closeProductModal();
+                await loadProducts();
             } else {
-                products[index] = newProd;
-            }
-
-            closeProductModal();
-            renderProducts();
-        }
-
-        function editProduct(index) {
-            openProductModal(index);
-        }
-
-        function deleteProduct(index) {
-            const msgBox = document.createElement("div");
-            if (confirm(`¿Confirma eliminar el medicamento "${products[index].name}"?`)) {
-                products.splice(index, 1);
-                renderProducts();
+                alert("Error al guardar el medicamento en la base de datos.");
             }
         }
 
-        // --- MODULE 3: DISPENSING & POINT OF SALE ---
+        function editProduct(medId) {
+            openProductModal(medId);
+        }
+
+        async function deleteProduct(medId) {
+            const prod = products.find(p => p.id === medId);
+            if (!prod) return;
+            if (confirm(`¿Confirma eliminar el medicamento "${prod.name}"?`)) {
+                const res = await fetch(`/api/medicamentos/${medId}`, { method: "DELETE" });
+                if (res.ok) {
+                    await loadProducts();
+                } else {
+                    alert("No se pudo eliminar el medicamento.");
+                }
+            }
+        }
+
         function populateSalesSelect() {
             const select = document.getElementById("saleProductSelect");
             select.innerHTML = '<option value="">-- Seleccione un medicamento --</option>';
-            
-            products.forEach((prod, index) => {
+
+            products.forEach((prod) => {
                 if (prod.stock > 0) {
-                    select.innerHTML += `<option value="${index}">${prod.name} (${prod.presentation}) - $${prod.price.toFixed(2)} | Stock: ${prod.stock}</option>`;
+                    select.innerHTML += `<option value="${prod.id}">${prod.name} (${prod.category}) - $${Number(prod.price).toFixed(2)} | Stock: ${prod.stock}</option>`;
                 }
             });
         }
@@ -806,29 +458,32 @@
             const selectVal = document.getElementById("saleProductSelect").value;
             const qtyInput = document.getElementById("saleQuantity");
             if (selectVal !== "") {
-                const prod = products[selectVal];
-                qtyInput.max = prod.stock;
-                qtyInput.value = 1;
+                const prod = products.find(p => p.id === parseInt(selectVal));
+                if (prod) {
+                    qtyInput.max = prod.stock;
+                    qtyInput.value = 1;
+                }
             }
         }
 
         function addToCart() {
-            const selectVal = document.getElementById("saleProductSelect").value;
+            const medId = parseInt(document.getElementById("saleProductSelect").value);
             const qty = parseInt(document.getElementById("saleQuantity").value);
 
-            if (selectVal === "" || isNaN(qty) || qty <= 0) {
+            if (!medId || isNaN(qty) || qty <= 0) {
                 alert("Por favor seleccione un medicamento y una cantidad válida.");
                 return;
             }
 
-            const product = products[selectVal];
+            const product = products.find(p => p.id === medId);
+            if (!product) return;
 
             if (qty > product.stock) {
                 alert(`Stock insuficiente. Solo quedan ${product.stock} unidades disponibles.`);
                 return;
             }
 
-            const existingIndex = cart.findIndex(item => item.productIndex === parseInt(selectVal));
+            const existingIndex = cart.findIndex(item => item.id === medId);
             if (existingIndex > -1) {
                 if (cart[existingIndex].quantity + qty > product.stock) {
                     alert("La cantidad requerida supera el stock disponible en farmacia.");
@@ -838,7 +493,7 @@
                 cart[existingIndex].subtotal = cart[existingIndex].quantity * product.price;
             } else {
                 cart.push({
-                    productIndex: parseInt(selectVal),
+                    id: product.id,
                     name: product.name,
                     price: product.price,
                     quantity: qty,
@@ -864,9 +519,9 @@
                     const tr = document.createElement("tr");
                     tr.innerHTML = `
                         <td><strong>${item.name}</strong></td>
-                        <td>$${item.price.toFixed(2)}</td>
+                        <td>$${Number(item.price).toFixed(2)}</td>
                         <td>${item.quantity}</td>
-                        <td>$${item.subtotal.toFixed(2)}</td>
+                        <td>$${Number(item.subtotal).toFixed(2)}</td>
                         <td>
                             <button class="btn btn-danger btn-sm" onclick="removeFromCart(${index})" style="padding: 0.2rem 0.4rem;">
                                 <i class="fa-solid fa-trash"></i>
@@ -890,7 +545,7 @@
             renderCart();
         }
 
-        function processSale() {
+        async function processSale() {
             if (cart.length === 0) {
                 alert("Agregue al menos un medicamento para procesar la venta.");
                 return;
@@ -898,38 +553,47 @@
 
             const clientName = document.getElementById("clientName").value.trim() || "Cliente Particular";
             const clientDni = document.getElementById("clientDni").value.trim() || "S/N";
-
-            // Deduct Stock
-            cart.forEach(item => {
-                products[item.productIndex].stock -= item.quantity;
-            });
-
             const subtotal = cart.reduce((sum, item) => sum + item.subtotal, 0);
             const tax = subtotal * TAX_RATE;
             const total = subtotal + tax;
             const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
 
+            const res = await fetch("/api/ventas", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ items: cart, total })
+            });
+
+            const data = await res.json();
+            if (!res.ok) {
+                alert(data.error || "Error al registrar la venta.");
+                return;
+            }
+
             const saleRecord = {
-                id: `FAR-${Math.floor(1000 + Math.random() * 9000)}`,
-                date: new Date().toLocaleString([], {year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute:'2-digit'}),
+                id: `FAR-${data.id_venta}`,
+                date: data.fecha,
                 client: clientName,
                 dni: clientDni,
                 items: [...cart],
                 itemsCount: totalItems,
-                subtotal: subtotal,
-                tax: tax,
-                total: total
+                subtotal,
+                tax,
+                total
             };
 
-            salesHistory.unshift(saleRecord);
-
-            // Generate Ticket Modal
             showTicketModal(saleRecord);
 
-            // Reset UI
             cart = [];
             renderCart();
+            await loadProducts();
             populateSalesSelect();
+            await loadSalesHistory();
+        }
+
+        async function loadSalesHistory() {
+            const res = await fetch("/api/ventas");
+            salesHistory = await res.json();
             renderSalesHistory();
         }
 
@@ -947,19 +611,18 @@
                 card.style.cssText = "background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 0.8rem; display: flex; justify-content: space-between; align-items: center;";
                 card.innerHTML = `
                     <div>
-                        <strong style="font-size: 0.85rem; color: var(--primary-dark);">${sale.id}</strong>
-                        <div style="font-size: 0.8rem; font-weight: 600;">${sale.client}</div>
-                        <div style="font-size: 0.75rem; color: var(--text-muted);">${sale.date} • ${sale.itemsCount} prod.</div>
+                        <strong style="font-size: 0.85rem; color: var(--primary-dark);">Venta #${sale.id_venta}</strong>
+                        <div style="font-size: 0.8rem; font-weight: 600;">${sale.usuario_nombre} (${sale.usuario_rol})</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">${sale.fecha}</div>
                     </div>
                     <div style="font-weight: 700; color: var(--primary-dark); font-size: 0.95rem;">
-                        $${sale.total.toFixed(2)}
+                        $${Number(sale.total).toFixed(2)}
                     </div>
                 `;
                 container.appendChild(card);
             });
         }
 
-        // Ticket Display
         function showTicketModal(sale) {
             const container = document.getElementById("ticketContent");
             let itemsHtml = "";
@@ -968,7 +631,7 @@
                 itemsHtml += `
                     <tr>
                         <td>${item.quantity}x ${item.name}</td>
-                        <td style="text-align:right;">$${item.subtotal.toFixed(2)}</td>
+                        <td style="text-align:right;">$${Number(item.subtotal).toFixed(2)}</td>
                     </tr>
                 `;
             });
@@ -977,7 +640,6 @@
                 <div class="ticket-header">
                     <div class="ticket-title">FARMACONTROL</div>
                     <div>Farmacia & Salud</div>
-                    <div>RUC/NIT: 1092837482001</div>
                     <div>Fecha: ${sale.date}</div>
                     <div>Comprobante: ${sale.id}</div>
                 </div>
@@ -997,9 +659,9 @@
                     </tbody>
                 </table>
                 <div class="ticket-total">
-                    Subtotal: $${sale.subtotal.toFixed(2)}<br>
-                    IVA (12%): $${sale.tax.toFixed(2)}<br>
-                    <span style="font-size:1rem;">TOTAL: $${sale.total.toFixed(2)}</span>
+                    Subtotal: $${Number(sale.subtotal).toFixed(2)}<br>
+                    IVA (12%): $${Number(sale.tax).toFixed(2)}<br>
+                    <span style="font-size:1rem;">TOTAL: $${Number(sale.total).toFixed(2)}</span>
                 </div>
                 <div style="text-align:center; margin-top: 1rem; font-size: 0.75rem;">
                     ¡Gracias por su compra!<br>Conserve su comprobante.
